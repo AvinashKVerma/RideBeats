@@ -40,7 +40,9 @@ export const googleCallback = async (req, res) => {
     const redirectUri = req.query.redirect_uri;
     if (redirectUri) {
       // ensure token is sent as query param
-      const target = `${redirectUri}${redirectUri.includes('?') ? '&' : '?'}token=${jwtToken}`;
+      const target = `${redirectUri}${
+        redirectUri.includes("?") ? "&" : "?"
+      }token=${jwtToken}`;
       return res.redirect(target);
     }
 

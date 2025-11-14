@@ -1,27 +1,33 @@
-import React, { useState } from 'react';
-import { Button, Text, StyleSheet } from 'react-native';
-import * as DocumentPicker from 'expo-document-picker';
-import api from '@/services/api';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import React, { useState } from "react";
+import { Button, Text, StyleSheet } from "react-native";
+import * as DocumentPicker from "expo-document-picker";
+import api from "@/services/api";
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
 
 export default function UploadScreen() {
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState("");
 
   const pickAndUpload = async () => {
-    const res = await DocumentPicker.getDocumentAsync({ type: '*/*' });
+    const res = await DocumentPicker.getDocumentAsync({ type: "*/*" });
     const result: any = res;
-    if (result.type === 'success') {
+    if (result.type === "success") {
       const fileUri = result.uri;
       const form = new FormData();
-      form.append('file', { uri: fileUri, name: result.name || 'file', type: result.mimeType || 'application/octet-stream' } as any);
-      setStatus('Uploading...');
+      form.append("file", {
+        uri: fileUri,
+        name: result.name || "file",
+        type: result.mimeType || "application/octet-stream",
+      } as any);
+      setStatus("Uploading...");
       try {
-        await api.post('/music/upload', form, { headers: { 'Content-Type': 'multipart/form-data' } });
-        setStatus('Uploaded');
+        await api.post("/music/upload", form, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+        setStatus("Uploaded");
       } catch (err) {
         console.warn(err);
-        setStatus('Upload failed');
+        setStatus("Upload failed");
       }
     }
   };

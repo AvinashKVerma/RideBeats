@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, Button, Text } from 'react-native';
-import { AVPlaybackStatus } from 'expo-av';
-import { useLocalSearchParams } from 'expo-router';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import AudioService from '@/services/audio';
+import React, { useEffect, useState } from "react";
+import { View, StyleSheet, Button, Text } from "react-native";
+import { AVPlaybackStatus } from "expo-av";
+import { useLocalSearchParams } from "expo-router";
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
+import AudioService from "@/services/audio";
 
 export default function PlayerScreen() {
   const params = useLocalSearchParams();
@@ -38,12 +38,12 @@ export default function PlayerScreen() {
         <Button title="Play" onPress={play} />
         <Button title="Pause" onPress={pause} />
       </View>
-      <Text>Status: {status ? JSON.stringify(status) : 'idle'}</Text>
+      <Text>Status: {status ? JSON.stringify(status) : "idle"}</Text>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16 },
-  controls: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  controls: { flexDirection: "row", gap: 8, marginTop: 12 },
 });

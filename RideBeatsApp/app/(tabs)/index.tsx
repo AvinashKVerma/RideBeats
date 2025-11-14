@@ -35,7 +35,9 @@ export default function HomeScreen() {
       const s = song || current;
       if (!s) return;
       setCurrent(s);
-      await AudioService.playStream(s.fileId || s._id || "", (st) => setStatus(st));
+      await AudioService.playStream(s.fileId || s._id || "", (st) =>
+        setStatus(st)
+      );
     } catch (err) {
       console.warn(err);
     }
@@ -47,14 +49,18 @@ export default function HomeScreen() {
 
   const next = () => {
     if (!current || songs.length === 0) return;
-    const idx = songs.findIndex((x) => x.fileId === current.fileId || x._id === current._id);
+    const idx = songs.findIndex(
+      (x) => x.fileId === current.fileId || x._id === current._id
+    );
     const nextIdx = (idx + 1) % songs.length;
     play(songs[nextIdx]);
   };
 
   const prev = () => {
     if (!current || songs.length === 0) return;
-    const idx = songs.findIndex((x) => x.fileId === current.fileId || x._id === current._id);
+    const idx = songs.findIndex(
+      (x) => x.fileId === current.fileId || x._id === current._id
+    );
     const prevIdx = (idx - 1 + songs.length) % songs.length;
     play(songs[prevIdx]);
   };
@@ -74,9 +80,16 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.playerCard}>
-        <Image source={require("@/assets/images/icon.png")} style={styles.artwork} />
-        <ThemedText type="title">{current?.title || "No track selected"}</ThemedText>
-        <ThemedText type="subtitle">{current?.artist || "Unknown artist"}</ThemedText>
+        <Image
+          source={require("@/assets/images/icon.png")}
+          style={styles.artwork}
+        />
+        <ThemedText type="title">
+          {current?.title || "No track selected"}
+        </ThemedText>
+        <ThemedText type="subtitle">
+          {current?.artist || "Unknown artist"}
+        </ThemedText>
 
         <View style={styles.controls}>
           <TouchableOpacity onPress={prev} style={styles.controlButton}>
@@ -117,14 +130,23 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16 },
-  header: { alignItems: 'center', marginBottom: 12 },
-  playerCard: { alignItems: 'center', padding: 16, marginBottom: 12 },
+  header: { alignItems: "center", marginBottom: 12 },
+  playerCard: { alignItems: "center", padding: 16, marginBottom: 12 },
   artwork: { width: 220, height: 220, borderRadius: 8, marginBottom: 12 },
-  controls: { flexDirection: 'row', gap: 12, marginTop: 12, alignItems: 'center' },
+  controls: {
+    flexDirection: "row",
+    gap: 12,
+    marginTop: 12,
+    alignItems: "center",
+  },
   controlButton: { padding: 8, marginHorizontal: 8 },
-  progressRow: { flexDirection: 'row', justifyContent: 'space-between', width: '100%', paddingHorizontal: 24, marginTop: 8 },
+  progressRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "100%",
+    paddingHorizontal: 24,
+    marginTop: 8,
+  },
   listContainer: { flex: 1, marginTop: 8 },
-  row: { padding: 12, borderBottomWidth: 1, borderBottomColor: '#eee' },
+  row: { padding: 12, borderBottomWidth: 1, borderBottomColor: "#eee" },
 });
-
-

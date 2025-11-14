@@ -11,7 +11,8 @@ router.get("/test", (req, res) => {
 router.get("/user", verifyToken, (req, res) => {
   try {
     // verifyToken attaches the user to req.user
-    if (!req.user) return res.status(401).json({ message: "Not authenticated" });
+    if (!req.user)
+      return res.status(401).json({ message: "Not authenticated" });
 
     // return minimal user info
     const { _id, name, email, googleId } = req.user;

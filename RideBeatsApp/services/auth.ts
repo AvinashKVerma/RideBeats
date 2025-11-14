@@ -1,6 +1,6 @@
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from "expo-secure-store";
 
-const TOKEN_KEY = 'ridebeats_token';
+const TOKEN_KEY = "ridebeats_token";
 
 const setToken = async (token: string) => {
   await SecureStore.setItemAsync(TOKEN_KEY, token);
